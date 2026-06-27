@@ -1,0 +1,104 @@
+[gd_scene load_steps=5 format=3 uid="uid://chestpain001"]
+
+[ext_resource type="Script" path="res://scripts/PatientSimulation.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://1op4lnkqirtk" path="res://patient.glb" id="2"]
+
+[sub_resource type="Environment" id="env_001"]
+background_mode = 1
+background_color = Color(0.03, 0.03, 0.04, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.1, 0.1, 0.12, 1)
+ambient_light_energy = 0.3
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.4
+glow_strength = 0.8
+
+[sub_resource type="ViewportTexture" id="vp_001"]
+
+[node name="PatientScene" type="Node3D"]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env_001")
+
+[node name="PatientModel" parent="." instance=ExtResource("2")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.766, 0, -0.643, 0, 1, 0, 0.643, 0, 0.766, 2.0, 0.8, -2.5)
+fov = 45
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.866, 0.5, 0, -0.5, 0.866, 0.5, 3.0, 0)
+light_color = Color(0.95, 0.92, 0.85, 1)
+light_energy = 8.0
+spot_range = 8.0
+spot_angle = 55.0
+
+[node name="FillLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, 0.25, -0.433, 0, 0.866, 0.5, 0.5, -0.433, 0.75, -2, 2, 1.5)
+light_color = Color(0.6, 0.7, 0.9, 1)
+light_energy = 0.5
+
+[node name="VitalsHUD" type="CanvasLayer" parent="."]
+
+[node name="Background" type="ColorRect" parent="VitalsHUD"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 320.0
+offset_bottom = 250.0
+color = Color(0.05, 0.05, 0.08, 0.85)
+
+[node name="StateLabel" type="Label" parent="VitalsHUD"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 310.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "STABLE"
+
+[node name="VitalsContainer" type="VBoxContainer" parent="VitalsHUD"]
+offset_left = 20.0
+offset_top = 60.0
+offset_right = 310.0
+offset_bottom = 240.0
+theme_override_constants/separation = 8
+
+[node name="HRLabel" type="Label" parent="VitalsHUD/VitalsContainer"]
+theme_override_colors/font_color = Color(0.18, 0.8, 0.44, 1)
+theme_override_font_sizes/font_size = 16
+text = "HR: 72 bpm"
+
+[node name="BPLabel" type="Label" parent="VitalsHUD/VitalsContainer"]
+theme_override_colors/font_color = Color(1, 1, 1, 0.9)
+theme_override_font_sizes/font_size = 16
+text = "BP: 120/80 mmHg"
+
+[node name="SpO2Label" type="Label" parent="VitalsHUD/VitalsContainer"]
+theme_override_colors/font_color = Color(0.18, 0.8, 0.44, 1)
+theme_override_font_sizes/font_size = 16
+text = "SpO₂: 98%"
+
+[node name="RRLabel" type="Label" parent="VitalsHUD/VitalsContainer"]
+theme_override_colors/font_color = Color(1, 1, 1, 0.9)
+theme_override_font_sizes/font_size = 16
+text = "RR: 16/min"
+
+[node name="PainLabel" type="Label" parent="VitalsHUD/VitalsContainer"]
+theme_override_colors/font_color = Color(0.18, 0.8, 0.44, 1)
+theme_override_font_sizes/font_size = 16
+text = "Pain: 0/10"
+
+[node name="ControlsLabel" type="Label" parent="VitalsHUD"]
+offset_left = 20.0
+offset_top = 260.0
+offset_right = 310.0
+offset_bottom = 340.0
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 0.8)
+theme_override_font_sizes/font_size = 12
+text = "Controls:
+1 = Stable    2 = Mild Distress
+3 = Moderate  4 = Severe
+5 = Cardiac Arrest
+R = Reset Camera"

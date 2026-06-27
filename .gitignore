@@ -1,0 +1,14 @@
+# Godot
+.godot/
+*.import
+!patient.glb.import
+
+# Blender backups
+*.blend1
+*.blend2
+
+# OS
+.DS_Store
+
+# Logs
+*.log
